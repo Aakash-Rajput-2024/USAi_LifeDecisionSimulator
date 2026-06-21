@@ -1,0 +1,21 @@
+# python
+backend/.venv/
+__pycache__/
+*.pyc
+backend/journal.db
+*.db
+
+# node / next
+frontend/node_modules/
+frontend/.next/
+frontend/next-env.d.ts
+frontend/.env.local
+
+# misc
+.DS_Store
+# stray archives (e.g. accidental exports)
+*.zip
+.env
+# cloud API keys — real keys live here, never commit them
+.env.cloud
+backend/.env.cloud
