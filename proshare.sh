@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Share Live the Path — PRO mode. Same as ./share.sh (backend stays private on
+# Share Raah — PRO mode. Same as ./share.sh (backend stays private on
 # 127.0.0.1, only the frontend is exposed), but the LLM answers from free cloud
 # API keys with rotation + local fallback — so a friend on a weak machine, or no
 # Ollama at all, still gets real model output.
@@ -60,7 +60,7 @@ pkill -f "next start" 2>/dev/null || true
 pkill -f "next-server" 2>/dev/null || true
 free_port "$BACKEND_PORT"; free_port "$FRONTEND_PORT"
 
-echo "▸ Live the Path — PRO share mode  (provider=${LLM_PROVIDER}, order=${CLOUD_PROVIDER_ORDER:-default})"
+echo "▸ Raah — PRO share mode  (provider=${LLM_PROVIDER}, order=${CLOUD_PROVIDER_ORDER:-default})"
 
 # --- backend (PRIVATE: localhost only) -------------------------------------
 cd "$ROOT/backend"
@@ -115,7 +115,7 @@ done
 
 echo
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "  Live the Path (PRO) is up. Backend stays private (127.0.0.1)."
+echo "  Raah (PRO) is up. Backend stays private (127.0.0.1)."
 echo
 [ -n "$LAN_IP" ] && echo "  • Same Wi-Fi   →  http://${LAN_IP}:${FRONTEND_PORT}"
 echo "  • This machine →  http://localhost:${FRONTEND_PORT}"

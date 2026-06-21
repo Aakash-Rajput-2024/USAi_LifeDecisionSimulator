@@ -178,7 +178,7 @@ class CloudBackend:
         if self.base_url.startswith("https://openrouter.ai"):
             # OpenRouter likes attribution headers; harmless elsewhere but scoped.
             h["HTTP-Referer"] = "https://localhost"
-            h["X-Title"] = "Live the Path"
+            h["X-Title"] = "Raah"
         return h
 
     def _raise_for_policy(self, resp: httpx.Response) -> None:

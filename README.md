@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🌸 Live the Path
+# 🌸 Raah
+
+<sub>Hindi · **राह** — *the path, the way you take.*</sub>
 
 ### An AI decision-support tool that helps you structure **your own reasoning and values** about a high-stakes life decision.
 
@@ -8,12 +10,14 @@
 
 <br/>
 
-<img src="docs/screenshots/10-reckoning.png" alt="The Reckoning — ranking, dominant factor, what-flips-it, and the intuition gap, all computed from the user's own numbers" width="820"/>
+<img src="docs/samples/elevated-career-04-reckoning.png" alt="The Reckoning — ranking, dominant factor, what-flips-it, and the intuition gap, all computed from the user's own numbers" width="820"/>
 
 <br/>
-<sub>The Reckoning screen — every number here came from <b>you</b> or the deterministic math engine, never the LLM.</sub>
+<sub>The Reckoning — every number here came from <b>you</b> or the deterministic math engine, never the LLM.</sub>
 
 <br/><br/>
+
+**Team ACOC** — Aakash Rajput · Ayush Kumar Gupta
 
 `Next.js` · `FastAPI` · `local Ollama / free cloud LLMs` · `pure-Python MCDA` · `SQLite` · runs **fully offline**
 
@@ -23,30 +27,11 @@
 
 ## The one idea
 
-The product is a **hybrid**: an LLM does the open-ended reasoning a rules engine structurally can’t, and a **deterministic layer does every number.** That split is the core of the product *and* the core of its responsible-AI story.
+Raah is a **hybrid**: an LLM does the open-ended reasoning a rules engine structurally can’t, and a **deterministic layer does every number.** That split is the core of the product *and* the core of its responsible-AI story.
 
 > The LLM **never** produces a score, weight, or confidence. Every number on screen originates from a user allocation or [`backend/app/mcda.py`](backend/app/mcda.py).
 
-Every query is **routed to a pipeline sized to the stakes** — a 3-question fact check for “what’s for breakfast,” the full deliberation for “should I quit my job,” and a gentle, no-scoring path if someone is in distress. See [`thoughts/routed-pipelines-design.md`](thoughts/routed-pipelines-design.md) for the locked design and [`docs/implementation.md`](docs/implementation.md) for the original single-flow plan the Career pipeline grew from.
-
----
-
-## See it work
-
-A real run of the **Career** pipeline (mock provider, so it’s deterministic) — from a messy 2 a.m. thought to a decision you own. Full step-by-step walkthrough with every screen is at the [**bottom of this README**](#-a-full-walkthrough).
-
-<table>
-  <tr>
-    <td width="33%"><img src="docs/screenshots/01-input.png" alt="Decision input"/><br/><sub><b>1. Plant the decision.</b> Messy free text — the way it actually sounds in your head.</sub></td>
-    <td width="33%"><img src="docs/screenshots/03-thinking.png" alt="Live reasoning"/><br/><sub><b>2. Watch it think.</b> The model streams its raw reasoning and extracts a route you never named.</sub></td>
-    <td width="33%"><img src="docs/screenshots/06-criteria.png" alt="Criteria + hidden factor"/><br/><sub><b>3. Name what matters.</b> You own the criteria — plus one factor you didn’t mention.</sub></td>
-  </tr>
-  <tr>
-    <td width="33%"><img src="docs/screenshots/09-scoring.png" alt="Scoring table"/><br/><sub><b>4. Score each path.</b> Split 100 points per criterion — the trade-off is forced, and yours.</sub></td>
-    <td width="33%"><img src="docs/screenshots/11-premortem.png" alt="Pre-mortem"/><br/><sub><b>5. Pre-mortem.</b> It’s two years later and it went badly — the most likely <i>why</i>.</sub></td>
-    <td width="33%"><img src="docs/screenshots/14-done.png" alt="The finale"/><br/><sub><b>6. The hinge + one next step.</b> The single assumption it rests on, and what to verify this week.</sub></td>
-  </tr>
-</table>
+Every query is **routed to a pipeline sized to the stakes** — a 3-question fact check for “what’s for breakfast,” the full deliberation for “should I quit my job,” and a gentle, no-scoring path if someone is in distress.
 
 ---
 
@@ -66,7 +51,7 @@ A real run of the **Career** pipeline (mock provider, so it’s deterministic) �
 
 **The lock.** The AI proposes; *you* decide. It never assigns your values — you set every weight and score, approve the criteria, and ratify your own gut. The winner is always shown as *“best given the weights you set,”* beside the runner-up’s closeness and the flip threshold — never as a verdict.
 
-> The detailed breakdowns of each piece — the three layers, the four pipelines, the six features, and the responsible-AI guardrails — follow below.
+---
 
 ## The three layers
 
@@ -102,9 +87,60 @@ DETERMINISTIC LAYER  (pure Python, unit-tested, no LLM)
 
 ---
 
-## Four routed pipelines
+## 🎬 Sample runs
 
-A first-hop **router** classifies your opening text and you **confirm the pick** before anything commits. Each pipeline diverges at the *terminal* — only the heavy paths reach the MCDA reckoning.
+Three real runs (offline mock mode), one per severity tier the router handles — **same engine, different depth.** Each is themed by pipeline (amber / emerald / sky).
+
+### 🌋 Elevated — a life-shaping decision · *Career pipeline*
+
+> *“idk should I take a drop, go to this compromised college, or do a partial drop — everyone’s moving on and I feel stuck.”*
+
+The full deliberation: the model streams its reasoning and surfaces a route you didn’t name, you own the criteria (incl. one you didn’t mention), then the deterministic Reckoning shows the winner **as an input, not a verdict** — with the one assumption it rests on.
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/samples/elevated-career-02-thinking.png" alt="watch it think"/><br/><sub><b>Watch it think</b> — extracts the real decision + a route you didn’t name.</sub></td>
+    <td width="33%"><img src="docs/samples/elevated-career-03-criteria.png" alt="name what matters"/><br/><sub><b>Name what matters</b> — your criteria, plus a hidden factor.</sub></td>
+    <td width="33%"><img src="docs/samples/elevated-career-04-reckoning.png" alt="the reckoning"/><br/><sub><b>The Reckoning</b> — ranking, dominant factor, what flips it.</sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="docs/samples/elevated-career-01-input.png" alt="messy input"/><br/><sub><b>The messy input</b> — the way it sounds in your head.</sub></td>
+    <td width="33%"><img src="docs/samples/elevated-career-05-premortem.png" alt="pre-mortem"/><br/><sub><b>Pre-mortem</b> — two years later, if it went badly.</sub></td>
+    <td width="33%"><img src="docs/samples/elevated-career-06-done.png" alt="the hinge + next step"/><br/><sub><b>The hinge</b> — the one assumption + a concrete next step.</sub></td>
+  </tr>
+</table>
+
+### 🍃 Normal — months, not years · *Medium pipeline*
+
+> *“I have three side-project ideas and only my evenings this quarter — which one do I actually commit to?”*
+
+A lighter walk: a short reflection, then straight to the weigh-and-score Reckoning and a pros/cons recap.
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/samples/normal-medium-01-input.png" alt="input"/><br/><sub>the decision</sub></td>
+    <td width="33%"><img src="docs/samples/normal-medium-02-criteria.png" alt="criteria"/><br/><sub>what matters</sub></td>
+    <td width="33%"><img src="docs/samples/normal-medium-04-reckoning.png" alt="reckoning"/><br/><sub>the reckoning (head &amp; gut agree)</sub></td>
+  </tr>
+</table>
+
+### ☕ Fine — a quick daily call · *Small pipeline (no scoring)*
+
+> *“what should I make for breakfast tomorrow — quick but genuinely healthy?”*
+
+Three questions, **live facts with provenance** (never scored), and a clean pros/cons. No MCDA, no winner — *“nothing was decided for you.”*
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/samples/fine-small-02-question.png" alt="quick question"/><br/><sub>a couple of quick questions</sub></td>
+    <td width="33%"><img src="docs/samples/fine-small-03-facts.png" alt="facts with provenance"/><br/><sub><b>facts with provenance</b> — never invented, never scored</sub></td>
+    <td width="33%"><img src="docs/samples/fine-small-05-done.png" alt="it's your call"/><br/><sub><b>“It’s your call.”</b> — no score, no winner</sub></td>
+  </tr>
+</table>
+
+---
+
+## Four routed pipelines
 
 | Pipeline | For | Shape | Ends in |
 |----------|-----|-------|---------|
@@ -112,12 +148,6 @@ A first-hop **router** classifies your opening text and you **confirm the pick**
 | **Medium** | “which project this month” | short reflection → light MCDA | reckoning + pros/cons |
 | **Career** | “quit my job to start a business” | full flow: hero stream → reflection → MCDA → pre-mortem | winner + hinge + pros/cons + journal |
 | **Crisis** | severe distress / “no way out” | gentle holding space | support resources — **never scores** |
-
-Cross-cutting machinery is shared (a clean substrate, not four copies):
-
-- **Rolling memory** — a running summary + recent-turns window; each next question is generated *after* your last answer, conditioned on it, so the conversation feels heard.
-- **Two-tier escalation** — a deterministic keyword **safety net** (every turn, works offline) plus a **light-model tone bot**. A genuine distress signal **latches** the session into Crisis mid-flow and suppresses scoring — you’re never dropped into “allocate 100 points” while in crisis.
-- **Two models** — heavy `LLM_MODEL` for reasoning, light `TONE_MODEL` for the cheap classification roles (router, tone, summary compression).
 
 ## The 6 signature features
 
@@ -134,7 +164,7 @@ Cross-cutting machinery is shared (a clean substrate, not four copies):
 
 ## Quickstart
 
-**Prereqs:** Python 3.11 + [`uv`](https://github.com/astral-sh/uv), Node 18+, and (optional but recommended) [Ollama](https://ollama.com) running locally.
+**Prereqs:** Python 3.11 + [`uv`](https://github.com/astral-sh/uv), Node 18+, and (optional but recommended) [Ollama](https://ollama.com).
 
 ```bash
 # one-time: pull the local reasoning model (emits real <think> blocks)
@@ -150,40 +180,38 @@ ollama pull qwen3:8b
 
 ### Provider modes
 
-The backend picks a provider at startup:
-
 | `LLM_PROVIDER` | Behaviour |
 |----------------|-----------|
 | `auto` (default) | Cloud if any API key is set, else Ollama if `qwen3:8b` is pulled, else mock |
 | `ollama` | Force the local reasoning model |
 | `mock` | Deterministic, instant, always-valid responses — **bulletproof for live demos** |
-| `cloud` | Free hosted API keys with rotation + local fallback (see Pro mode) |
+| `cloud` | Free hosted API keys with rotation + local fallback (Pro mode) |
 
 ```bash
-LLM_PROVIDER=mock ./run.sh     # offline-safe demo (all the screenshots above were captured this way)
-LLM_PROVIDER=ollama ./run.sh   # real local model
+LLM_PROVIDER=mock SEARCH_PROVIDER=mock ./run.sh   # fully offline demo (how the samples above were captured)
+LLM_PROVIDER=ollama ./run.sh                       # real local model
 ```
 
 > **All four pipelines complete fully offline** (mock provider + `MockSearch`) — a clone with no Ollama and no search key still runs end to end.
 
-### Pro mode — run on free cloud API keys (no local model needed)
+### Pro mode — free cloud API keys (no local model needed)
 
-`./prorun.sh` and `./proshare.sh` mirror `run.sh` / `share.sh` but answer from hosted models, so any machine (no GPU, no Ollama) gets real output.
+`./prorun.sh` and `./proshare.sh` answer from hosted free-tier models with rotation + local fallback:
 
 ```bash
 cp backend/.env.cloud.example backend/.env.cloud   # add ONE key, that's enough
-./prorun.sh        # cloud → local Ollama → mock
+./prorun.sh        # cloud → ollama → mock
 ```
 
 Built-in free providers (set any subset in `backend/.env.cloud`, which is **gitignored**): **Groq**, **Google Gemini**, **Cerebras**, **OpenRouter**, **Mistral**, **Together**. A 429/quota error cools that backend down and the next live one takes over; when every cloud backend is spent it drops to local Ollama, then the deterministic mock — so a session never hard-stops.
 
-### Share it with a friend (without disturbing your system)
+### Share it with a friend
 
 ```bash
 ./share.sh         # backend stays private on 127.0.0.1; only port 3000 is exposed
 ```
 
-Hosts the app on your machine for someone else to use — same Wi-Fi via your LAN IP, or anywhere via a temporary `*.trycloudflare.com` tunnel (needs `brew install cloudflared` once). `Ctrl-C` closes everything; nothing about your system is permanently changed.
+Same Wi-Fi via your LAN IP, or anywhere via a temporary `*.trycloudflare.com` tunnel (`brew install cloudflared` once). `Ctrl-C` closes everything; nothing about your system is permanently changed.
 
 ---
 
@@ -209,14 +237,14 @@ backend/
     db.py          # SQLite decision journal
     main.py        # FastAPI: session/start · confirm · hero(SSE) · turn · /score · journal
     router.py      # first-hop classifier → pipeline + budget
-    session.py     # server-side session store (the stateful side of the boundary)
+    session.py     # server-side session store
     memory.py      # rolling summary + sliding window + threshold compression
     safety.py      # deterministic Tier-1 crisis keyword net (offline, every turn)
     search.py      # Small-pipeline web retrieval + MockSearch
     steps.py       # the step protocol + turn orchestrator
     cloud.py       # multi-provider cloud client with rotation + fallback
     pipelines/     # small · medium · career · crisis  (scored.py = shared engine)
-  tests/           # test_mcda.py + test_pipelines.py + test_cloud.py + test_flow_extras.py
+  tests/           # mcda + pipelines + cloud + flow tests
 frontend/
   app/page.tsx     # step-renderer: drives the session, renders each typed Step
   components/       # Name · Input · Confirm · Thinking · Question · Future · Criteria ·
@@ -224,11 +252,8 @@ frontend/
   lib/              # api client (session + SSE), Step types, theme palettes
 run.sh · share.sh · prorun.sh · proshare.sh
 docs/
-  implementation.md          # the original single-flow plan (→ the Career pipeline)
-  screenshots/               # the UI gallery used in this README
-  hackathon/                 # submission writeups + the challenge briefs
-thoughts/
-  routed-pipelines-design.md # the locked design this was built from
+  samples/         # the three sample runs above
+  assets/          # architecture diagram + ambient artwork
 ```
 
 ---
@@ -247,62 +272,12 @@ thoughts/
 
 ---
 
-## 🚶 A full walkthrough
+<div align="center">
 
-The complete **Career** pipeline, screen by screen — the exact run captured above (mock provider, name “Aakash”, the classic *drop / compromised college / partial drop* dilemma).
+### Team ACOC
 
-**1 · Plant the decision.** Write it the way it sounds in your head. The trust chips state the contract up front: *the AI never assigns your values; every number is yours or the math’s.*
+**Aakash Rajput** · **Ayush Kumar Gupta**
 
-![Input](docs/screenshots/01-input.png)
+<sub>Built for the USAII Global AI Hackathon 2026 · UG “AI for Life &amp; Work” track</sub>
 
-**2 · How big is this, really?** The router reads the stakes and **suggests** a depth — but you decide. (A big decision given the 3-question treatment is the dangerous misroute, so you can always dial it up.)
-
-![Confirm](docs/screenshots/02-confirm.png)
-
-**3 · Watch it think.** The hero hop streams its raw reasoning live, extracts *the decision underneath*, lists the paths you named — and offers one you didn’t (**defer a year, with a plan**), never forced.
-
-![Thinking](docs/screenshots/03-thinking.png)
-
-**4 · Sit with each path.** One adaptive question at a time, each generated *after* your last answer so it feels heard.
-
-![Question](docs/screenshots/04-question.png)
-
-**5 · Picture it.** Before naming what matters, you write an ordinary Tuesday a year into your leading path — *the AI won’t imagine it for you.* Your own words feed the criteria.
-
-![Future](docs/screenshots/05-future.png)
-
-**6 · Name what matters.** The AI proposes criteria from your own words — but you own the list (rename, cut, add). Then the **hidden factor (#1)**: *“Social comparison / FOMO — include it?”* Your call.
-
-![Criteria](docs/screenshots/06-criteria.png)
-
-**7 · Laid out side by side.** The trade-offs as you described them — *no winner is being handed to you.*
-
-![Paths](docs/screenshots/07-paths.png)
-
-**8 · Weigh what you value.** One head-to-head at a time (“Security vs Growth — which matters more?”), with a live running tally of your weights.
-
-![Weighing](docs/screenshots/08-weighing.png)
-
-**9 · Score each path.** For every criterion, split 100 points across the paths. It forces the trade-off — and every number here is yours. (`⚡ example` pre-fills a sample allocation.)
-
-![Scoring](docs/screenshots/09-scoring.png)
-
-**10 · The Reckoning.** Now the deterministic layer speaks: the ranking, **your dominant factor**, **what would flip your decision (#2)** — *“move ~10 points from Belonging toward Autonomy and the full drop overtakes.”* And the **intuition gap (#5)**: your weights point one way, your gut leaned another — what does your gut encode that you haven’t put into a number yet?
-
-![Reckoning](docs/screenshots/10-reckoning.png)
-
-**11 · Pre-mortem (#3).** It’s two years later and the leading route went badly — the 2–3 most likely reasons, and the early sign to watch for *now*. Prospective hindsight, advisory only — it never touches the math.
-
-![Pre-mortem](docs/screenshots/11-premortem.png)
-
-**12 · The moment to commit.** See the worst case one last time, then choose with clear eyes. *Nothing is decided for you.*
-
-![Lock in](docs/screenshots/12-lockin.png)
-
-**13 · You’re in good company.** A brief affirmation — others have stood exactly here and chosen this — before the close.
-
-![Affirmation](docs/screenshots/13-affirmation.png)
-
-**14 · The hinge + one next step.** The winner is shown as *an input, not a verdict*: **the single assumption it rests on**, and one concrete thing to verify this week. Saved to your decision journal with a revisit nudge. **No “correct answer” was ever shown.**
-
-![Done](docs/screenshots/14-done.png)
+</div>

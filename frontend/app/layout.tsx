@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Live the Path",
+  title: "Raah",
   description:
     "A decision-support tool that structures your reasoning and values — it never tells you the 'right' answer, only what's best given the weights you set.",
 };

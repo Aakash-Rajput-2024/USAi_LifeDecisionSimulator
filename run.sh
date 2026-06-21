@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Live the Path — one command to run the whole stack (backend + frontend).
+# Raah — one command to run the whole stack (backend + frontend).
 #
 #   ./run.sh                      # auto provider (uses qwen3:8b if pulled, else mock)
 #   LLM_PROVIDER=mock   ./run.sh  # force the deterministic, offline-safe demo provider
@@ -15,7 +15,7 @@ FRONTEND_PORT="${FRONTEND_PORT:-3000}"
 export LLM_PROVIDER="${LLM_PROVIDER:-auto}"
 export LLM_MODEL="${LLM_MODEL:-qwen3:8b}"
 
-echo "▸ Live the Path  (provider=${LLM_PROVIDER}, model=${LLM_MODEL})"
+echo "▸ Raah  (provider=${LLM_PROVIDER}, model=${LLM_MODEL})"
 
 # --- free any stale instances / ports --------------------------------------
 free_port() {

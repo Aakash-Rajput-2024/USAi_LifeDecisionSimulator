@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Share Live the Path with a friend — WITHOUT disturbing your system.
+# Share Raah with a friend — WITHOUT disturbing your system.
 #
 # How it stays clean:
 #   • Backend binds to 127.0.0.1 only — it is NEVER exposed. Your friend's
@@ -56,7 +56,7 @@ pkill -f "next-server" 2>/dev/null || true
 free_port "$BACKEND_PORT"; free_port "$FRONTEND_PORT"
 
 _search_mode="$([ -n "$TAVILY_API_KEY" ] && echo "tavily (live facts)" || echo "mock (canned facts)")"
-echo "▸ Live the Path — share mode  (provider=${LLM_PROVIDER}, tone=${TONE_MODEL}, search=${_search_mode})"
+echo "▸ Raah — share mode  (provider=${LLM_PROVIDER}, tone=${TONE_MODEL}, search=${_search_mode})"
 
 # --- backend (PRIVATE: localhost only) -------------------------------------
 cd "$ROOT/backend"
@@ -114,7 +114,7 @@ done
 
 echo
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "  Live the Path is up. Backend stays private (127.0.0.1)."
+echo "  Raah is up. Backend stays private (127.0.0.1)."
 echo
 [ -n "$LAN_IP" ] && echo "  • Same Wi-Fi   →  http://${LAN_IP}:${FRONTEND_PORT}"
 echo "  • This machine →  http://localhost:${FRONTEND_PORT}"

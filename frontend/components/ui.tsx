@@ -205,7 +205,7 @@ export function LotusRail({ phase }: { phase: string }) {
       <div className="flex items-center gap-2">
         <span className="h-2.5 w-2.5 rounded-full bg-[#e08cb8]" />
         <span className="text-[12px] font-semibold tracking-[0.12em] text-[#b07a95]">
-          LIVE THE PATH
+          RAAH
         </span>
       </div>
       <h2 className="mt-4 text-[26px] font-bold leading-tight text-[#4a4348]">
@@ -269,7 +269,7 @@ export function Shell({
               <span className="h-2.5 w-2.5 rounded-full bg-[#e08cb8]" />
               <div>
                 <div className="text-sm font-semibold tracking-tight text-[#3b353a]">
-                  Live the Path
+                  Raah
                 </div>
                 <div className="text-[11px] text-[#b6aea6] -mt-0.5">
                   structure your reasoning · never the answer

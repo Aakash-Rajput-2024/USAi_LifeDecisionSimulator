@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Live the Path — PRO mode. Same stack as ./run.sh, but the LLM answers from
+# Raah — PRO mode. Same stack as ./run.sh, but the LLM answers from
 # free cloud API keys instead of a local model, with automatic rotation and a
 # local fallback when free tiers run out.
 #
@@ -47,7 +47,7 @@ if [ "${LLM_PROVIDER}" = "cloud" ]; then
   fi
 fi
 
-echo "▸ Live the Path — PRO  (provider=${LLM_PROVIDER}, order=${CLOUD_PROVIDER_ORDER:-default})"
+echo "▸ Raah — PRO  (provider=${LLM_PROVIDER}, order=${CLOUD_PROVIDER_ORDER:-default})"
 
 # --- free any stale instances / ports --------------------------------------
 free_port() {
