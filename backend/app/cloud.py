@@ -8,8 +8,9 @@ LLM only ever returns text/labels) — it just answers from a hosted model.
 
 Robustness is the whole point:
 
-* **Multiple free providers.** Groq, Gemini, Cerebras, OpenRouter, Mistral,
-  Together — anything with an OpenAI-compatible ``/chat/completions`` endpoint.
+* **Multiple providers.** Groq, Gemini, Cerebras, OpenRouter, Mistral, Together
+  (free tiers) plus OpenAI (paid) — anything with an OpenAI-compatible
+  ``/chat/completions`` endpoint.
   Each is enabled simply by setting its API key (see ``.env.cloud.example``). You
   can even give several keys to ONE provider (comma-separated) to multiply a free
   tier across accounts.
@@ -49,7 +50,9 @@ from .schemas import HeroResult
 
 CLOUD_TIMEOUT = float(os.environ.get("CLOUD_TIMEOUT", "60"))
 # Default order to try backends in. Override with CLOUD_PROVIDER_ORDER.
-DEFAULT_ORDER = ["groq", "cerebras", "gemini", "openrouter", "mistral", "together"]
+# OpenAI is paid, so it sits last by default — the free tiers are tried first and
+# OpenAI is the reliable fallback when they're exhausted.
+DEFAULT_ORDER = ["groq", "cerebras", "gemini", "openrouter", "mistral", "together", "openai"]
 
 # Cooldown durations (seconds).
 COOLDOWN_RATE_LIMIT = float(os.environ.get("CLOUD_COOLDOWN_RATELIMIT", "45"))
@@ -127,6 +130,13 @@ REGISTRY = {
         "heavy": "meta-llama/Llama-3.3-70B-Instruct-Turbo-Free",
         "light": "meta-llama/Llama-3.3-70B-Instruct-Turbo-Free",
         "keys": ["TOGETHER_API_KEY", "TOGETHER_API_KEYS"],
+    },
+    # OpenAI — PAID (not a free tier). Native json_object + streaming support.
+    "openai": {
+        "base": "https://api.openai.com/v1",
+        "heavy": "gpt-4o",
+        "light": "gpt-4o-mini",
+        "keys": ["OPENAI_API_KEY", "OPENAI_API_KEYS"],
     },
 }
 
